@@ -106,7 +106,7 @@ The workspace is configured to deploy directly to Netlify as a single project us
     *   **Publish directory**: `dist`
 4.  **Environment Variables**:
     *   In the Netlify dashboard, navigate to **Site Settings > Environment Variables**.
-    *   Add a new variable named `WEATHER_API_KEY` and set it to your WeatherAPI key: `1a75c3f5b7974fc4ac440853252112`.
+    *   Add a new variable named `WEATHER_API_KEY` and set it to your WeatherAPI key: `*********************`.
 5.  **Trigger Deploy**: Click **Deploy site**. Netlify will build the production assets, package the Express backend as a serverless function, and deploy your site in seconds!
 
 ---
