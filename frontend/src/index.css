@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-outfit text-white bg-slate-950 min-h-screen overflow-x-hidden m-0 p-0 box-border;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+  }
+
+  /* Custom scrollbars for a clean premium feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+}
+
+@layer components {
+  /* Premium dynamic glassmorphism cards */
+  .glass-card {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] transition-all duration-500 ease-out;
+  }
+  
+  .glass-card:hover {
+    @apply -translate-y-1 border-white/15 shadow-[0_12px_40px_0_rgba(0,0,0,0.5)];
+  }
+
+  /* Theme-specific atmospheric outer glows */
+  .theme-glow-clear {
+    box-shadow: 0 8px 32px 0 rgba(251, 191, 36, 0.08), inset 0 0 0 1px rgba(251, 191, 36, 0.05);
+  }
+  .theme-glow-clear:hover {
+    box-shadow: 0 12px 40px 0 rgba(251, 191, 36, 0.15), inset 0 0 0 1px rgba(251, 191, 36, 0.1);
+  }
+
+  .theme-glow-rain {
+    box-shadow: 0 8px 32px 0 rgba(56, 189, 248, 0.08), inset 0 0 0 1px rgba(56, 189, 248, 0.05);
+  }
+  .theme-glow-rain:hover {
+    box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.15), inset 0 0 0 1px rgba(56, 189, 248, 0.1);
+  }
+
+  .theme-glow-snow {
+    box-shadow: 0 8px 32px 0 rgba(224, 242, 254, 0.08), inset 0 0 0 1px rgba(224, 242, 254, 0.05);
+  }
+  .theme-glow-snow:hover {
+    box-shadow: 0 12px 40px 0 rgba(224, 242, 254, 0.15), inset 0 0 0 1px rgba(224, 242, 254, 0.1);
+  }
+
+  .theme-glow-disaster {
+    box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.08), inset 0 0 0 1px rgba(239, 68, 68, 0.05);
+  }
+  .theme-glow-disaster:hover {
+    box-shadow: 0 12px 40px 0 rgba(239, 68, 68, 0.15), inset 0 0 0 1px rgba(239, 68, 68, 0.1);
+  }
+
+  .theme-glow-hot {
+    box-shadow: 0 8px 32px 0 rgba(244, 63, 94, 0.08), inset 0 0 0 1px rgba(244, 63, 94, 0.05);
+  }
+  .theme-glow-hot:hover {
+    box-shadow: 0 12px 40px 0 rgba(244, 63, 94, 0.15), inset 0 0 0 1px rgba(244, 63, 94, 0.1);
+  }
+
+  /* Severity warnings */
+  .severity-high {
+    @apply bg-red-950/40 border-red-500/30 text-red-200;
+    box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.1), inset 0 0 0 1px rgba(239, 68, 68, 0.1);
+  }
+
+  .severity-medium {
+    @apply bg-amber-950/40 border-amber-500/30 text-amber-200;
+    box-shadow: 0 8px 32px 0 rgba(245, 158, 11, 0.1), inset 0 0 0 1px rgba(245, 158, 11, 0.1);
+  }
+}
+
+/* Micro-animations and weather effects */
+.icon-sun { 
+  animation: rotate-sun 24s linear infinite; 
+}
+.icon-rain { 
+  animation: bounce-rain 2.5s ease-in-out infinite; 
+}
+.icon-disaster { 
+  animation: flash-lightning 1.8s ease-in-out infinite; 
+}
+.icon-snow {
+  animation: float-snow 4s ease-in-out infinite;
+}
+.icon-hot {
+  animation: pulse-hot 2s ease-in-out infinite;
+}
+
+@keyframes rotate-sun { 
+  0% { transform: rotate(0deg); } 
+  100% { transform: rotate(360deg); } 
+}
+@keyframes bounce-rain { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(-8px); } 
+}
+@keyframes float-snow { 
+  0%, 100% { transform: translateY(0) rotate(0deg); } 
+  50% { transform: translateY(-5px) rotate(15deg); } 
+}
+@keyframes flash-lightning { 
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px rgba(239,68,68,0.4)); } 
+  50% { opacity: 0.6; filter: drop-shadow(0 0 8px rgba(239,68,68,0.8)); } 
+}
+@keyframes pulse-hot {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(244,63,94,0.4)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(244,63,94,0.8)); }
+}
+
+.pulse-animation {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.98); }
+}
+
+/* Apple Weather-style temperature bar progress track */
+.temp-bar-bg {
+  @apply relative h-2 w-full rounded-full bg-white/10 overflow-hidden;
+}
+
+.temp-bar-fill {
+  @apply absolute top-0 bottom-0 rounded-full;
+  background: linear-gradient(90deg, #38bdf8, #f59e0b, #ef4444);
+}
+
+/* Semi-circular Solar Path line styling */
+.solar-path-container {
+  @apply relative w-full h-24 overflow-hidden mt-4 flex justify-center items-end;
+}
+
+.solar-path-arc {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  position: absolute;
+  top: 10px;
+}
+
+.solar-sun-node {
+  @apply absolute w-4 h-4 rounded-full bg-amber-400 border border-white shadow-[0_0_8px_rgba(251,191,36,0.8)];
+  transform: translate(-50%, -50%);
+  transition: all 1s ease-in-out;
+}
+
+/* Circular Metric Gauge styling */
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.gauge-fill {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
