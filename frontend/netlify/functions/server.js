@@ -1,4 +1,11 @@
-require('dotenv').config();
+// Only load dotenv local variables in development environments
+if (process.env.NODE_ENV !== 'production') {
+    try {
+        require('dotenv').config();
+    } catch (e) {
+        console.warn('dotenv failed to load dynamically: ', e.message);
+    }
+}
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
